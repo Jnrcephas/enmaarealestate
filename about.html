@@ -1240,18 +1240,32 @@
                 border-radius: 18px
             }
         }
+
+        .ic {
+            display: inline-block;
+            width: 1.15em;
+            height: 1.15em;
+            vertical-align: -.2em;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
     </style>
 </head>
 
 <body>
-    <header class="nav"><a href="enmaa-ghana.html"><img class="logo"
+    <header class="nav"><a href="index.html"><img class="logo"
                 src="data:image/png;base64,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"
                 alt="Enmaa Real Estate"></a><button id="burger" aria-label="Menu">☰</button>
         <nav class="menu"><a href="index.html">Home</a><a href="about.html">About</a><span class="drop"><a
-                    href="enmaa-ghana.html#projects" tabindex="0">Projects ▾</a>
+                    href="index.html#projects" tabindex="0">Projects ▾</a>
                 <div><a>Mavera Cantonments Residence</a><a>PURA Residence</a><a>ENMAA Global</a></div>
-            </span><a href="enmaa-ghana.html#blog">Blog</a><a href="#contact">Contact</a></nav><a class="cta"
-            href="#contact"><em></em>Contact Us Now <i>↗</i></a>
+            </span><a href="index.html#blog">Blog</a><a href="#contact">Contact</a></nav><a class="cta"
+            href="#contact"><em></em>Contact Us Now <i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9" />
+                </svg></i></a>
     </header>
     <main>
         <div class="ah"><video muted autoplay loop playsinline
@@ -1359,13 +1373,19 @@
                     <div>
                         <h2 class="split">Ready to move forward?</h2>
                         <p class="rv">Schedule a viewing or send us your enquiry.</p><a class="bt "
-                            href="tel:+233597555550"><span>Call +233 59 755 5550</span><i>↗</i></a>
+                            href="tel:+233597555550"><span>Call +233 59 755 5550</span><i><svg class="ic"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M7 17 17 7M8 7h9v9" />
+                                </svg></i></a>
                     </div>
                     <form class="rv" id="form"><input name="Name" placeholder="Name" aria-label="Name" required><input
                             name="Email" type="email" placeholder="Email" aria-label="Email" required><input
                             name="Phone" type="tel" placeholder="Phone" aria-label="Phone"><textarea name="Message"
                             rows="4" placeholder="What are you looking for?" aria-label="Message"></textarea><button
-                            class="bt"><span>Send by email</span><i>↗</i></button></form>
+                            class="bt"><span>Send by email</span><i><svg class="ic" viewBox="0 0 24 24"
+                                    aria-hidden="true">
+                                    <path d="M7 17 17 7M8 7h9v9" />
+                                </svg></i></button></form>
                 </div>
             </section>
         </div>
