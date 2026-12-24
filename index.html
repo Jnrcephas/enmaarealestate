@@ -1,0 +1,1593 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Enmaa Ghana | Real estate developer in Accra</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Pinyon+Script&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --o: #f0562d;
+            --sl: #56707a;
+            --ink: #1e2a30
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            background: #fff;
+            color: var(--ink);
+            font: 300 16px/1.6 Poppins, sans-serif;
+            overflow-x: hidden
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img,
+        video {
+            display: block;
+            max-width: 100%
+        }
+
+        h2,
+        h3 {
+            font-family: Outfit, sans-serif;
+            font-weight: 400;
+            line-height: 1.15
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4.5vw, 3.6rem);
+            margin-bottom: 24px
+        }
+
+        h3 {
+            font-size: 1.25rem
+        }
+
+        .nav {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 5vw;
+            background: #fffffff0;
+            backdrop-filter: blur(10px)
+        }
+
+        .logo {
+            width: 130px
+        }
+
+        .menu {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            font-weight: 400;
+            font-size: 14px
+        }
+
+        .menu a:hover {
+            color: var(--o)
+        }
+
+        .drop {
+            position: relative
+        }
+
+        .drop div {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            display: none;
+            background: #fff;
+            box-shadow: 0 12px 30px #0002;
+            padding: 12px 18px;
+            white-space: nowrap;
+            border-radius: 12px
+        }
+
+        .drop div a {
+            display: block;
+            padding: 6px 0
+        }
+
+        .drop:hover div,
+        .drop:focus-within div {
+            display: block
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--o);
+            color: #fff !important;
+            border: 0;
+            border-radius: 99px;
+            padding: 11px 22px;
+            font: 500 14px Poppins;
+            cursor: pointer
+        }
+
+        #burger {
+            display: none;
+            background: none;
+            border: 0;
+            font-size: 28px
+        }
+
+        #story {
+            height: 100vh;
+            height: 100svh;
+            position: relative;
+            overflow: hidden
+        }
+
+        #frame .sl {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            scale: 1.12;
+            filter: blur(12px);
+            transition: opacity 1s, filter 1s, scale 7s ease-out
+        }
+
+        #frame .sl.on {
+            opacity: 1;
+            scale: 1;
+            filter: none
+        }
+
+        .card {
+            position: absolute;
+            width: min(250px, 21vw);
+            background: #fff;
+            border-radius: 22px;
+            padding: 10px 10px 14px;
+            box-shadow: 0 14px 40px #1e2a3026;
+            visibility: hidden
+        }
+
+        .card img {
+            width: 100%;
+            height: 15vh;
+            object-fit: cover;
+            border-radius: 15px
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            margin-top: 8px
+        }
+
+        .card p {
+            font-size: 12px;
+            color: var(--sl)
+        }
+
+        section {
+            padding: 100px 7vw
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center
+        }
+
+        .clip,
+        figure div,
+        .post div {
+            overflow: hidden;
+            border-radius: 20px
+        }
+
+        .clip img {
+            width: 100%;
+            height: 560px;
+            object-fit: cover
+        }
+
+        .stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 32px
+        }
+
+        .stats b {
+            display: block;
+            font: 600 3.4rem Outfit;
+            color: var(--o)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px
+        }
+
+        figure img,
+        .post img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            transition: scale .6s
+        }
+
+        figure:hover img,
+        .post:hover img {
+            scale: 1.06
+        }
+
+        .post img {
+            height: 230px
+        }
+
+        figcaption {
+            margin-top: 10px
+        }
+
+        small {
+            display: block;
+            color: var(--sl);
+            margin-top: 12px
+        }
+
+        ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px
+        }
+
+        li {
+            border-top: 3px solid var(--o);
+            padding-top: 18px
+        }
+
+        #contact {
+            background: #f4f6f7
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            border: 1px solid #cfd8db;
+            border-radius: 12px;
+            padding: 13px;
+            margin-bottom: 12px;
+            font: inherit;
+            background: #fff
+        }
+
+        footer {
+            padding: 70px 7vw 28px;
+            border-top: 1px solid #e3e8ea
+        }
+
+        .cols {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 36px
+        }
+
+        footer a {
+            display: block;
+            padding: 3px 0
+        }
+
+        footer a:hover {
+            color: var(--o)
+        }
+
+        footer .logo {
+            width: 170px
+        }
+
+        .soc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 36px 0 18px
+        }
+
+        dialog {
+            margin: auto;
+            width: min(900px, 92vw);
+            border: 0;
+            background: #000
+        }
+
+        dialog video {
+            width: 100%
+        }
+
+        dialog button {
+            color: #fff;
+            background: none;
+            border: 0;
+            padding: 8px 14px
+        }
+
+        @media(max-width:820px) {
+            #burger {
+                display: block
+            }
+
+            .menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #fff;
+                flex-direction: column;
+                padding: 20px
+            }
+
+            .menu.open {
+                display: flex
+            }
+
+            .drop div {
+                position: static;
+                display: block;
+                box-shadow: none
+            }
+
+            .card {
+                width: 44vw
+            }
+
+            .card img {
+                height: 10vh
+            }
+
+            section {
+                padding: 70px 6vw
+            }
+
+            .two,
+            .grid,
+            ul,
+            .cols {
+                grid-template-columns: 1fr
+            }
+
+            .clip img {
+                height: 380px
+            }
+
+            .stats {
+                gap: 24px
+            }
+        }
+
+        .nav {
+            padding: 14px 5.5vw;
+            height: 92px;
+            background: #fff
+        }
+
+        .menu {
+            color: #666;
+            gap: 40px;
+            font-weight: 300;
+            font-size: 16px
+        }
+
+        .cta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #000;
+            color: #fff;
+            border-radius: 99px;
+            padding: 6px 6px 6px 22px;
+            white-space: nowrap
+        }
+
+        .cta em {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #5f6
+        }
+
+        .cta i,
+        .pbtn i {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #fff;
+            color: #000;
+            font-style: normal
+        }
+
+        #frame {
+            position: absolute;
+            top: 100px;
+            left: 5.5vw;
+            right: 5.5vw;
+            bottom: 24px;
+            border-radius: 36px;
+            overflow: hidden;
+            clip-path: inset(0% 0% 0% 0% round 36px)
+        }
+
+        #shade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #0a1f3ccc, #0a1f3c55 55%, transparent 80%)
+        }
+
+        #copy {
+            position: absolute;
+            left: 11vw;
+            top: 100px;
+            bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: min(3vh, 28px);
+            color: #fff;
+            max-width: 56vw
+        }
+
+        #copy h1 {
+            font: 600 min(6vw, 10.5vh)/1.05 Outfit;
+            text-transform: uppercase
+        }
+
+        .ln {
+            display: block;
+            white-space: nowrap
+        }
+
+        #copy p {
+            max-width: 620px;
+            font-size: clamp(14px, 1.25vw, 19px)
+        }
+
+        .acts {
+            display: flex;
+            gap: 22px;
+            align-items: center
+        }
+
+        .pbtn {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #fff;
+            color: #111;
+            border-radius: 99px;
+            padding: 6px 6px 6px 28px
+        }
+
+        .pbtn i {
+            background: #000;
+            color: #fff
+        }
+
+        #play {
+            background: none;
+            border: 0;
+            color: #fff;
+            font: 300 15px Poppins;
+            cursor: pointer
+        }
+
+        .hs {
+            display: flex;
+            gap: 48px;
+            font-size: 14px
+        }
+
+        .hs b {
+            display: block;
+            font: 300 min(4.4vw, 7.5vh)/1.1 Outfit
+        }
+
+        #notch {
+            position: absolute;
+            right: 5.5vw;
+            bottom: 24px;
+            display: flex;
+            align-items: center;
+            background: #fff;
+            padding: 18px 8px 0 22px;
+            border-radius: 32px 0 0 0
+        }
+
+        #notch:before,
+        #notch:after {
+            content: "";
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background: radial-gradient(circle at 0 0, transparent 31px, #fff 32px)
+        }
+
+        #notch:before {
+            right: 100%;
+            bottom: 0
+        }
+
+        #notch:after {
+            bottom: 100%;
+            right: 0
+        }
+
+        #notch img {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fff;
+            margin-right: -16px
+        }
+
+        #notch span {
+            margin-left: 30px;
+            font-size: 13px
+        }
+
+        #notch strong {
+            display: block;
+            font-size: 17px;
+            font-weight: 500
+        }
+
+        @media(max-width:1100px) {
+            .menu {
+                gap: 18px
+            }
+        }
+
+        @media(max-width:820px) {
+            .nav {
+                padding: 10px 4vw
+            }
+
+            .logo {
+                width: 105px
+            }
+
+            .cta {
+                font-size: 12px;
+                padding-left: 12px;
+                gap: 7px
+            }
+
+            .cta i {
+                width: 30px;
+                height: 30px
+            }
+
+            .menu {
+                display: none
+            }
+
+            .menu.open {
+                display: flex
+            }
+
+            #frame {
+                left: 4vw;
+                right: 4vw
+            }
+
+            #shade {
+                background: #0a1f3c99
+            }
+
+            #copy {
+                left: 9vw;
+                max-width: 82vw;
+                justify-content: flex-start;
+                padding-top: 5vh;
+                gap: 2.2vh
+            }
+
+            #copy h1 {
+                font-size: min(11vw, 7.5vh)
+            }
+
+            .hs {
+                gap: 20px;
+                font-size: 11px
+            }
+
+            .hs b {
+                font-size: 30px
+            }
+
+            #play {
+                font-size: 13px
+            }
+
+            #notch {
+                right: 4vw
+            }
+
+            #notch img {
+                width: 42px;
+                height: 42px
+            }
+
+            #notch strong {
+                font-size: 13px
+            }
+
+            #notch span {
+                font-size: 11px;
+                margin-left: 24px
+            }
+        }
+
+        @media(max-height:620px) {
+            #copy p {
+                display: none
+            }
+        }
+
+        .card {
+            width: min(24vw, 360px)
+        }
+
+        .card img {
+            height: 21vh
+        }
+
+        .card h3 {
+            font-size: 1.15rem
+        }
+
+        .card p {
+            font-size: 13px
+        }
+
+        .c1,
+        .c3 {
+            left: 3vw
+        }
+
+        .c2,
+        .c4 {
+            right: 3vw
+        }
+
+        .c1,
+        .c2 {
+            top: 104px
+        }
+
+        .c3,
+        .c4 {
+            bottom: 24px
+        }
+
+        @media(max-width:820px) {
+            .card {
+                width: 44vw;
+                padding: 8px
+            }
+
+            .card img {
+                height: 12vh
+            }
+
+            .card h3 {
+                font-size: .9rem
+            }
+
+            .card p {
+                display: none
+            }
+
+            .c1,
+            .c3 {
+                left: 4vw
+            }
+
+            .c2,
+            .c4 {
+                right: 4vw
+            }
+
+            .c1,
+            .c2 {
+                top: auto;
+                bottom: calc(12vh + 80px)
+            }
+
+            .c3,
+            .c4 {
+                bottom: 16px
+            }
+        }
+
+        .b {
+            background: #f0eee9;
+            overflow: hidden
+        }
+
+        .b section {
+            padding: 100px max(5vw, calc((100% - 1180px)/2));
+            background: none
+        }
+
+        .hd {
+            text-align: center;
+            margin-bottom: 44px
+        }
+
+        .hd p {
+            color: #666;
+            max-width: 440px;
+            margin: auto
+        }
+
+        .hd h2 {
+            max-width: 620px;
+            margin: 14px auto;
+            letter-spacing: -.03em
+        }
+
+        .hd.row {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            text-align: left;
+            flex-wrap: wrap
+        }
+
+        .row p,
+        .row h2 {
+            margin-left: 0
+        }
+
+        .pl {
+            display: inline-block;
+            margin: 0;
+            background: #e3e0d9;
+            border-radius: 99px;
+            padding: 5px 14px;
+            color: #222
+        }
+
+        .st {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 13px
+        }
+
+        .st b {
+            display: block;
+            font: 400 2.6rem Outfit
+        }
+
+        .mq {
+            overflow: hidden;
+            margin: 0 -50vw;
+            padding: 0 50vw
+        }
+
+        .mq>div {
+            display: flex;
+            width: max-content;
+            animation: mq 40s linear infinite
+        }
+
+        .mq:hover>div {
+            animation-play-state: paused
+        }
+
+        @keyframes mq {
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        .imgs img {
+            width: 300px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-right: 18px
+        }
+
+        .txt span {
+            font: 300 clamp(3rem, 9vw, 7rem) Outfit;
+            padding-right: 60px;
+            white-space: nowrap
+        }
+
+        .txt span:after {
+            content: "✦";
+            color: var(--o);
+            font-size: .4em;
+            margin-left: 60px
+        }
+
+        .g2,
+        .g3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px
+        }
+
+        .g3 {
+            grid-template-columns: repeat(3, 1fr)
+        }
+
+        .ls>div,
+        .tall,
+        .sv,
+        .band {
+            overflow: hidden;
+            border-radius: 16px;
+            position: relative
+        }
+
+        .ls img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            transition: scale .8s
+        }
+
+        .ls:hover img,
+        .sv:hover>img {
+            scale: 1.07
+        }
+
+        .in img {
+            height: 240px
+        }
+
+        .ls h3 {
+            font-size: 1.1rem;
+            margin-top: 14px
+        }
+
+        .ls p {
+            font-size: 13px;
+            color: #666
+        }
+
+        .ls em {
+            position: absolute;
+            z-index: 1;
+            top: 14px;
+            left: 14px;
+            background: #fff;
+            border-radius: 99px;
+            padding: 3px 12px;
+            font: 400 12px Poppins
+        }
+
+        .bento {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.1fr;
+            gap: 18px
+        }
+
+        .bx {
+            background: #e7e4de;
+            border-radius: 16px;
+            padding: 24px;
+            min-height: 230px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: background .3s
+        }
+
+        .bx:hover {
+            background: #fff
+        }
+
+        .bx i {
+            font-style: normal;
+            font-size: 24px;
+            color: var(--o)
+        }
+
+        .bx p {
+            font-size: 13px;
+            color: #666
+        }
+
+        .tall {
+            grid-column: 3;
+            grid-row: 1/3
+        }
+
+        .tall img,
+        .band img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute
+        }
+
+        .sv {
+            height: 340px;
+            color: #fff;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start
+        }
+
+        .sv>img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(.65);
+            transition: scale .8s
+        }
+
+        .sv>div,
+        .sv>.bt {
+            position: relative
+        }
+
+        .wide {
+            grid-column: 1/-1
+        }
+
+        .band {
+            height: 80vh;
+            border-radius: 0
+        }
+
+        .band h2 {
+            position: absolute;
+            left: 5vw;
+            right: 5vw;
+            top: 10%;
+            color: #fff;
+            text-align: center;
+            text-shadow: 0 2px 20px #0008
+        }
+
+        .ct {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: #fff;
+            border-radius: 22px;
+            padding: 40px
+        }
+
+        .bt {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: #1c1c1c;
+            color: #fff;
+            border: 0;
+            border-radius: 99px;
+            padding: 6px 6px 6px 22px;
+            font: 400 14px Poppins;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate
+        }
+
+        .bt:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--o);
+            transform: translateY(101%);
+            transition: transform .4s;
+            z-index: -1
+        }
+
+        .bt:hover:before,
+        .bt:focus-visible:before {
+            transform: none
+        }
+
+        .bt i {
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #fff;
+            color: #111;
+            font-style: normal;
+            transition: rotate .4s
+        }
+
+        .bt:hover i {
+            rotate: 45deg
+        }
+
+        .bt:active {
+            scale: .95
+        }
+
+        .bt.lt {
+            background: #fff;
+            color: #111
+        }
+
+        .bt.lt:hover {
+            color: #fff
+        }
+
+        .bt.lt i {
+            background: #111;
+            color: #fff
+        }
+
+        @media(max-width:820px) {
+            .b section {
+                padding: 70px 5vw
+            }
+
+            .g2,
+            .g3,
+            .ct {
+                grid-template-columns: 1fr
+            }
+
+            .bento {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .tall {
+                grid-column: 1/-1;
+                grid-row: auto;
+                height: 360px
+            }
+
+            .bx {
+                padding: 16px
+            }
+
+            .ls img {
+                height: 250px
+            }
+
+            .st {
+                gap: 22px
+            }
+
+            .ct {
+                padding: 22px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .mq>div {
+                animation: none
+            }
+        }
+
+        .bento {
+            grid-template-columns: 1fr 1fr 2.2fr
+        }
+
+        .bento .tall {
+            background: #fff;
+            align-self: center
+        }
+
+        .bento .tall img {
+            position: static;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block
+        }
+
+        @media(max-width:820px) {
+            .bento {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .bento .tall {
+                grid-column: 1/-1;
+                height: auto
+            }
+        }
+
+        a:not([href]) {
+            cursor: default
+        }
+
+        .lede {
+            font: 300 clamp(1.5rem, 2.8vw, 2.3rem)/1.4 Outfit;
+            max-width: 900px;
+            margin: 0 auto 60px;
+            text-align: center
+        }
+
+        .vm {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 24px
+        }
+
+        .st+.mq {
+            margin-bottom: 60px
+        }
+
+        .vm .bx {
+            min-height: 420px;
+            padding: 36px;
+            align-items: flex-start;
+            gap: 30px
+        }
+
+        .vm h3 {
+            font-size: 1.8rem;
+            margin-bottom: 12px
+        }
+
+        .vm .bx p {
+            font-size: 15px;
+            margin-top: 10px
+        }
+
+        .ph {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            min-height: 420px
+        }
+
+        .ph img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .vm:nth-of-type(even) .ph {
+            order: 2
+        }
+
+        .vh {
+            margin-top: 100px
+        }
+
+        .g4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px
+        }
+
+        @media(max-width:820px) {
+            .vm {
+                grid-template-columns: 1fr
+            }
+
+            .vm .ph {
+                order: 0;
+                min-height: 280px
+            }
+
+            .vm .bx {
+                min-height: 0;
+                padding: 24px
+            }
+
+            .g4 {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        .dots {
+            position: absolute;
+            right: 28px;
+            top: 24px;
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .dots button {
+            border: 0;
+            cursor: pointer;
+            background: #fff;
+            height: 10px;
+            width: 10px;
+            border-radius: 9px;
+            opacity: .6;
+            transition: .3s
+        }
+
+        .dots .on {
+            width: 30px;
+            opacity: 1
+        }
+
+        .dots #pause {
+            width: 30px;
+            height: 30px;
+            font-size: 10px;
+            opacity: 1;
+            color: #111;
+            margin-left: 6px
+        }
+
+        @media(max-width:820px) {
+            .dots {
+                right: 14px;
+                top: 12px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            #frame .sl {
+                transition: none;
+                scale: 1;
+                filter: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="nav"><a href="#story"><img class="logo"
+                src="data:image/png;base64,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"
+                alt="Enmaa Real Estate"></a><button id="burger" aria-label="Menu">☰</button>
+        <nav class="menu"><a href="#story">Home</a><a href="about.html">About</a><span class="drop"><a href="#projects"
+                    tabindex="0">Projects ▾</a>
+                <div><a>Mavera Cantonments Residence</a><a>PURA Residence</a><a>ENMAA Global</a></div>
+            </span><a href="#blog">Blog</a><a href="#contact">Contact</a></nav><a class="cta"
+            href="#contact"><em></em>Contact Us Now <i>↗</i></a>
+    </header>
+    <main>
+        <div id="story">
+            <div id="frame"><img class="sl on" src="https://enmaa-gh.com/wp-content/uploads/2025/11/02-scaled.jpg"
+                    alt="Enmaa project, photo 1"><img class="sl"
+                    src="https://enmaa-gh.com/wp-content/uploads/2025/11/05-scaled.jpg"
+                    alt="Enmaa project, photo 2"><img class="sl"
+                    src="https://enmaa-gh.com/wp-content/uploads/2025/11/Rooftop-swimming-pool-scaled.jpg"
+                    alt="Enmaa project, photo 3"><img class="sl"
+                    src="https://enmaa-gh.com/wp-content/uploads/2025/11/03-scaled.jpg"
+                    alt="Enmaa project, photo 4"><span id="shade"></span>
+                <div class="dots"><button class="dot on" aria-label="Show photo 1"></button><button class="dot"
+                        aria-label="Show photo 2"></button><button class="dot"
+                        aria-label="Show photo 3"></button><button class="dot"
+                        aria-label="Show photo 4"></button><button id="pause" aria-label="Pause slideshow">❚❚</button>
+                </div>
+            </div>
+            <div id="copy">
+                <h1><span class="ln">Find your</span><span class="ln">perfect home</span><span class="ln">in
+                        Accra</span></h1>
+                <p>Your gateway to top real estate investment in Africa. We guide you through every stage of buying a
+                    property, with quality homes delivered on schedule.</p>
+                <div class="acts"><a class="pbtn" href="#projects">Explore properties <i>↗</i></a><button id="play">▶
+                        Watch video</button></div>
+                <div class="hs">
+                    <div><b>29+</b>Years experience</div>
+                    <div><b>5</b>Countries</div>
+                    <div><b>1997</b>Established</div>
+                </div>
+            </div>
+            <a id="notch" href="#projects"><img src="https://enmaa-gh.com/wp-content/uploads/2025/11/05-scaled.jpg"
+                    alt=""><img src="https://enmaa-gh.com/wp-content/uploads/2026/11/pura-tower-signage.webp"
+                    alt=""><img src="https://enmaa-gh.com/wp-content/uploads/2025/11/Rooftop-swimming-pool-scaled.jpg"
+                    alt=""><span><strong>Featured projects</strong>Mavera · PURA · Global</span></a>
+            <a class="card c1"><img src="https://enmaa-gh.com/wp-content/uploads/2025/11/05-scaled.jpg"
+                    alt="Mavera Cantonments">
+                <h3>Mavera Cantonments</h3>
+                <p>Residences in Cantonments</p>
+            </a><a class="card c2"><img src="https://enmaa-gh.com/wp-content/uploads/2026/11/pura-tower-signage.webp"
+                    alt="PURA Residence">
+                <h3>PURA Residence</h3>
+                <p>Discover the project</p>
+            </a><a class="card c3"><img src="https://enmaa-gh.com/wp-content/uploads/2025/11/03-scaled.jpg"
+                    alt="ENMAA Global">
+                <h3>ENMAA Global</h3>
+                <p>Our work across borders</p>
+            </a><a class="card c4"><img
+                    src="https://enmaa-gh.com/wp-content/uploads/2025/11/Rooftop-swimming-pool-scaled.jpg"
+                    alt="Rooftop living">
+                <h3>Rooftop living</h3>
+                <p>Pool, padel and gym</p>
+            </a>
+        </div>
+        <div class="b">
+            <section id="about">
+                <header class="hd">
+                    <div><small class="pl rv">About Enmaa</small>
+                        <h2 class="split">Building modern places to live</h2>
+                        <p class="rv">Since 1997, Enmaa has led real estate development and investment with design
+                            excellence and construction quality.</p>
+                    </div>
+                </header>
+                <div class="st">
+                    <div><b data-n="29">29</b>Years of experience</div>
+                    <div><b data-n="5">5</b>Countries</div>
+                    <div><b data-n="3">3</b>Featured portfolios</div>
+                </div>
+                <div class="mq imgs">
+                    <div><img src="https://enmaa-gh.com/wp-content/uploads/2025/11/05-scaled.jpg" alt=""
+                            loading="lazy"><img src="https://enmaa-gh.com/wp-content/uploads/2024/07/12.jpg" alt=""
+                            loading="lazy"><img
+                            src="https://enmaa-gh.com/wp-content/uploads/2025/11/Rooftop-swimming-pool-scaled.jpg"
+                            alt="" loading="lazy"><img src="https://enmaa-gh.com/wp-content/uploads/2024/07/18.jpg"
+                            alt="" loading="lazy"><img
+                            src="https://enmaa-gh.com/wp-content/uploads/2025/11/03-scaled.jpg" alt=""
+                            loading="lazy"><img src="https://enmaa-gh.com/wp-content/uploads/2025/11/Roof-top-Gym.jpg"
+                            alt="" loading="lazy"><img
+                            src="https://enmaa-gh.com/wp-content/uploads/2025/11/05-scaled.jpg" alt=""
+                            loading="lazy"><img src="https://enmaa-gh.com/wp-content/uploads/2024/07/12.jpg" alt=""
+                            loading="lazy"><img
+                            src="https://enmaa-gh.com/wp-content/uploads/2025/11/Rooftop-swimming-pool-scaled.jpg"
+                            alt="" loading="lazy"><img src="https://enmaa-gh.com/wp-content/uploads/2024/07/18.jpg"
+                            alt="" loading="lazy"><img
+                            src="https://enmaa-gh.com/wp-content/uploads/2025/11/03-scaled.jpg" alt=""
+                            loading="lazy"><img src="https://enmaa-gh.com/wp-content/uploads/2025/11/Roof-top-Gym.jpg"
+                            alt="" loading="lazy"></div>
+                </div>
+            </section>
+            <section id="projects">
+                <header class="hd row">
+                    <div><small class="pl rv">Properties</small>
+                        <h2 class="split">Featured projects</h2>
+                        <p class="rv">Explore our residences and portfolio.</p>
+                    </div><a class="bt "><span>View Projects</span><i>↗</i></a>
+                </header>
+                <div class="g2"><a class="ls rv">
+                        <div><em>Residence</em><img src="https://enmaa-gh.com/wp-content/uploads/2025/11/05-scaled.jpg"
+                                alt="Mavera Cantonments Residence" loading="lazy"></div>
+                        <h3>Mavera Cantonments Residence</h3>
+                        <p>Cantonments, Accra · Pool, garden, secure parking</p>
+                    </a><a class="ls rv">
+                        <div><em>Residence</em><img
+                                src="https://enmaa-gh.com/wp-content/uploads/2026/11/pura-tower-signage.webp"
+                                alt="PURA Residence" loading="lazy"></div>
+                        <h3>PURA Residence</h3>
+                        <p>Explore the project</p>
+                    </a><a class="ls rv">
+                        <div><em>Amenities</em><img
+                                src="https://enmaa-gh.com/wp-content/uploads/2025/11/Rooftop-padel-court.jpg"
+                                alt="Rooftop living" loading="lazy"></div>
+                        <h3>Rooftop living</h3>
+                        <p>Pool, padel court and gym</p>
+                    </a><a class="ls rv">
+                        <div><em>Global</em><img src="https://enmaa-gh.com/wp-content/uploads/2025/11/03-scaled.jpg"
+                                alt="ENMAA Global" loading="lazy"></div>
+                        <h3>ENMAA Global</h3>
+                        <p>Our work across borders</p>
+                    </a></div>
+            </section>
+            <section>
+                <header class="hd">
+                    <div><small class="pl rv">Benefits</small>
+                        <h2 class="split">Why choose Enmaa</h2>
+                        <p class="rv">Your trusted partner for reliable, integrated services.</p>
+                    </div>
+                </header>
+                <div class="bento">
+                    <div class="bx rv"><i>◈</i>
+                        <div>
+                            <h3>Integrity</h3>
+                            <p>Built on trust, respect and honesty.</p>
+                        </div>
+                    </div>
+                    <div class="bx rv"><i>⚡</i>
+                        <div>
+                            <h3>Efficiency</h3>
+                            <p>Prompt delivery that saves you time.</p>
+                        </div>
+                    </div>
+                    <div class="bx rv"><i>★</i>
+                        <div>
+                            <h3>Excellence</h3>
+                            <p>Quality construction, on schedule.</p>
+                        </div>
+                    </div>
+                    <div class="bx rv"><i>☎</i>
+                        <div>
+                            <h3>Ongoing support</h3>
+                            <p>With you at every stage.</p>
+                        </div>
+                    </div>
+                    <div class="tall rv"><img
+                            src="https://enmaa-gh.com/wp-content/uploads/2024/07/Enmaa-About-Us-Design-600x800-01-01-01.png"
+                            alt="" loading="lazy"></div>
+                </div>
+            </section>
+            <section>
+                <header class="hd row">
+                    <div><small class="pl rv">Services</small>
+                        <h2 class="split">Property services</h2>
+                        <p class="rv">From first enquiry to long-term care.</p>
+                    </div><a class="bt " href="#contact"><span>Contact an advisor</span><i>↗</i></a>
+                </header>
+                <div class="g2">
+                    <article class="sv rv "><img src="https://enmaa-gh.com/wp-content/uploads/2024/07/12.jpg" alt=""
+                            loading="lazy">
+                        <div>
+                            <h3>Property buying</h3>
+                            <p>Every stage of buying in Accra.</p>
+                        </div><a class="bt lt" href="#contact"><span>Start now</span><i>↗</i></a>
+                    </article>
+                    <article class="sv rv "><img src="https://enmaa-gh.com/wp-content/uploads/2024/07/18.jpg" alt=""
+                            loading="lazy">
+                        <div>
+                            <h3>Property management</h3>
+                            <p>Care for your property after handover.</p>
+                        </div><a class="bt lt" href="#contact"><span>Enquire</span><i>↗</i></a>
+                    </article>
+                    <article class="sv rv wide"><img src="https://enmaa-gh.com/wp-content/uploads/2025/11/02-scaled.jpg"
+                            alt="" loading="lazy">
+                        <div>
+                            <h3>Construction and engineering</h3>
+                            <p>Residential, administrative and infrastructure works.</p>
+                        </div><a class="bt lt" href="#contact"><span>Talk to us</span><i>↗</i></a>
+                    </article>
+                </div>
+            </section>
+            <section class="ctry">
+                <header class="hd">
+                    <div><small class="pl rv">Our presence</small>
+                        <h2 class="split">Five countries, one standard</h2>
+                        <p class="rv">Trusted development across Africa and beyond.</p>
+                    </div>
+                </header>
+                <div class="mq txt">
+                    <div>
+                        <span>Ghana</span><span>Egypt</span><span>Sudan</span><span>Turkey</span><span>Mauritania</span><span>Ghana</span><span>Egypt</span><span>Sudan</span><span>Turkey</span><span>Mauritania</span>
+                    </div>
+                </div>
+            </section>
+            <section id="blog">
+                <header class="hd">
+                    <div><small class="pl rv">Stories</small>
+                        <h2 class="split">Latest insights</h2>
+                        <p class="rv">Real estate trends and guidance.</p>
+                    </div>
+                </header>
+                <div class="g3"><a class="ls in rv">
+                        <div><img
+                                src="https://enmaa-gh.com/wp-content/uploads/2026/03/Why-Land-in-Ghana-Can-Be-a-Trap_.jpg"
+                                alt="" loading="lazy"></div>
+                        <h3>Why Land in Ghana Can Be a Trap?</h3>
+                        <p>March 31, 2026</p>
+                    </a><a class="ls in rv">
+                        <div><img
+                                src="https://enmaa-gh.com/wp-content/uploads/2026/03/Detached-vs-Semi-Detached-vs-Terrace-Homes.jpg"
+                                alt="" loading="lazy"></div>
+                        <h3>Detached vs Semi Detached vs Terrace Homes</h3>
+                        <p>March 24, 2026</p>
+                    </a><a class="ls in rv">
+                        <div><img
+                                src="https://enmaa-gh.com/wp-content/uploads/2026/01/Why-Ghanas-Real-Estate-Market-Is-a-Smart-Investment.jpg"
+                                alt="" loading="lazy"></div>
+                        <h3>Why Ghana’s Real Estate Market Is a Smart Investment</h3>
+                        <p>January 18, 2026</p>
+                    </a></div>
+            </section>
+            <div class="band wipe"><img src="https://enmaa-gh.com/wp-content/uploads/2025/11/02-scaled.jpg" alt=""
+                    loading="lazy">
+                <h2 class="split">Your next address is in Accra</h2>
+            </div>
+            <section id="contact">
+                <div class="ct">
+                    <div>
+                        <h2 class="split">Ready to move forward?</h2>
+                        <p class="rv">Schedule a viewing or send us your enquiry.</p><a class="bt "
+                            href="tel:+233597555550"><span>Call +233 59 755 5550</span><i>↗</i></a>
+                    </div>
+                    <form class="rv" id="form"><input name="Name" placeholder="Name" aria-label="Name" required><input
+                            name="Email" type="email" placeholder="Email" aria-label="Email" required><input
+                            name="Phone" type="tel" placeholder="Phone" aria-label="Phone"><textarea name="Message"
+                            rows="4" placeholder="What are you looking for?" aria-label="Message"></textarea><button
+                            class="bt"><span>Send by email</span><i>↗</i></button></form>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <div class="cols">
+            <div><img class="logo"
+                    src="data:image/png;base64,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"
+                    alt="Enmaa">
+                <p>We build trust, comfort and luxury.</p>
+            </div>
+            <div>
+                <h3>Company</h3><a href="#about">About</a><a>Blogs</a><a>Locations map</a><a>Privacy
+                    policy</a><a>Career</a>
+            </div>
+            <div>
+                <h3>Our properties</h3><a>Mavera Residence</a><a>PURA Residence</a><a>ENMAA Global</a>
+            </div>
+            <div>
+                <h3>Head office</h3>
+                <p>B205, Floor 2, The Octagon, Accra Central, Accra, Ghana</p><a href="tel:+233597555550">+233 59 755
+                    5550</a><a href="mailto:info@enmaa-gh.com">info@enmaa-gh.com</a>
+            </div>
+        </div>
+        <div class="soc">
+            <a>Facebook</a><a>Instagram</a><a>X</a><a>TikTok</a><a>LinkedIn</a><a>YouTube</a><a>WhatsApp</a></div>
+        <small>© 2026 Enmaa Real Estate. All rights reserved.</small>
+    </footer>
+    <dialog id="dlg">
+        <form method="dialog"><button>Close ✕</button></form><video controls
+            src="https://enmaa-gh.com/wp-content/uploads/2024/10/En.MV_.Landscape-Vid1.mp4"></video>
+    </dialog>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        const $ = s => document.querySelector(s), menu = $('.menu'), dlg = $('#dlg');
+        $('#burger').onclick = () => menu.classList.toggle('open'); menu.onclick = e => { if (e.target.tagName === 'A') menu.classList.remove('open') };
+        $('#play').onclick = () => { dlg.showModal(); dlg.querySelector('video').play() }; dlg.onclose = () => dlg.querySelector('video').pause();
+        $('#form').onsubmit = e => { e.preventDefault(); const b = [...new FormData(e.target)].map(x => x.join(': ')).join('\n'); location.href = 'mailto:info@enmaa-gh.com?subject=Quote request&body=' + encodeURIComponent(b) };
+        if (window.gsap && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+            gsap.registerPlugin(ScrollTrigger);
+            document.querySelectorAll('.split').forEach(el => { el.setAttribute('aria-label', el.textContent); el.innerHTML = el.textContent.split(' ').map(w => `<span aria-hidden="true" style="display:inline-block">${w}</span>`).join(' ') });
+            gsap.timeline({ defaults: { ease: 'power3.out', duration: 1.2 } })
+                .from('#frame', { scale: 1.06, duration: 2.6, ease: 'power2.inOut' }, 0).from('#frame', { y: 80, autoAlpha: 0 }, 0).from('.nav', { autoAlpha: 0 }, .4).from('.ln', { y: 90, autoAlpha: 0, stagger: .14 }, .8).from('#copy p,.acts,.hs>div', { y: 30, autoAlpha: 0, stagger: .08 }, 1.4).from('#notch', { x: 80, autoAlpha: 0 }, 1.8);
+            const mm = gsap.matchMedia();
+            mm.add({ m: '(max-width:820px)', d: '(min-width:821px)' }, c => {
+                const m = c.conditions.m;
+                const tl = gsap.timeline({ scrollTrigger: { trigger: '#story', start: 'top top', end: '+=250%', pin: true, scrub: .8 } });
+                tl.to('#copy,#notch,#shade', { y: 25, autoAlpha: 0, duration: .6 }).fromTo('#frame', { clipPath: 'inset(0% 0% 0% 0% round 36px)' }, { clipPath: m ? 'inset(0% 0% 55% 0% round 24px)' : 'inset(0% 26.5% 0% 26.5% round 28px)', duration: 1.6, ease: 'power2.inOut' }, .2);
+                gsap.utils.toArray('.card').forEach((el, i) => tl.fromTo(el, { x: () => (i % 2 ? 1 : -1) * innerWidth * .6, visibility: 'visible' }, { x: 0, duration: 1, ease: 'power3.out' }, 1.5 + (i > 1 ? .35 : 0)));
+                tl.to({}, { duration: .5 })
+            });
+            const st = t => ({ trigger: t, start: 'top 88%' });
+            gsap.utils.toArray('.split').forEach(h => gsap.from(h.children, { yPercent: 100, autoAlpha: 0, rotate: 6, stagger: .09, duration: .9, ease: 'power3.out', scrollTrigger: st(h) }));
+            gsap.utils.toArray('.lede').forEach(el => { el.innerHTML = el.textContent.split(' ').map(w => `<span>${w}</span>`).join(' '); gsap.fromTo(el.children, { opacity: .12, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', stagger: .1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 50%', scrub: true } }) });
+            const C = '.ls,.bx,.sv,.tall,.ct';
+            gsap.set('.rv,.ct', { autoAlpha: 0, y: 50 }); gsap.set(C, { filter: 'blur(18px)', y: 70 });
+            ScrollTrigger.batch('.rv,.ct', { start: 'top 90%', once: true, onEnter: e => e.forEach((el, i) => { const card = el.matches(C); gsap.to(el, { autoAlpha: 1, y: 0, ...(card && { filter: 'blur(0px)' }), delay: i * .14, duration: card ? 1.4 : 1, ease: 'power2.out', overwrite: true, clearProps: card ? 'filter' : '' }) }) });
+            gsap.utils.toArray('.wipe').forEach(w => { gsap.from(w, { clipPath: 'inset(12% 10% 12% 10% round 40px)', ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'top 25%', scrub: true } }); gsap.fromTo(w.querySelector('img'), { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: w, scrub: true } }) });
+            gsap.utils.toArray('[data-n]').forEach(n => gsap.from(n, { textContent: 0, snap: { textContent: 1 }, duration: 1.6, scrollTrigger: st(n) }));
+            if (matchMedia('(hover:hover)').matches) document.querySelectorAll('.b .bt').forEach(b => { b.onpointermove = e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .2, y: (e.clientY - r.top - r.height / 2) * .3, duration: .3 }) }; b.onpointerleave = () => gsap.to(b, { x: 0, y: 0, duration: .6, ease: 'elastic.out(1,.4)' }) });
+        }
+        addEventListener('load', () => { if (location.hash) { window.ScrollTrigger && ScrollTrigger.refresh(); document.querySelector(location.hash)?.scrollIntoView() } });
+    </script>
+    <script>
+        (() => {
+            const im = document.querySelectorAll('#frame .sl'), dt = document.querySelectorAll('.dot'), pb = document.querySelector('#pause');
+            let i = 0, t, stop = matchMedia('(prefers-reduced-motion:reduce)').matches;
+            const go = n => { im[i].classList.remove('on'); dt[i].classList.remove('on'); i = (n + im.length) % im.length; im[i].classList.add('on'); dt[i].classList.add('on') };
+            const play = () => { clearInterval(t); pb.textContent = stop ? '▶' : '❚❚'; pb.setAttribute('aria-label', stop ? 'Play slideshow' : 'Pause slideshow'); if (!stop) t = setInterval(() => go(i + 1), 6000) };
+            dt.forEach((d, n) => d.onclick = () => { go(n); play() }); pb.onclick = () => { stop = !stop; play() }; play()
+        })();
+    </script>
+</body>
+
+</html>
